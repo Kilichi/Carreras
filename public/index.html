@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Carrera de Escritura (LAN)</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">⌨</div>
+          <div>
+            <div class="title">Carrera de Escritura</div>
+            <div class="subtitle">Multijugador local (LAN) con tu clase</div>
+          </div>
+        </div>
+        <div class="connection" id="connectionBadge">Conectando…</div>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <h2>Entrar</h2>
+          <div class="form">
+            <label>
+              Tu nombre
+              <input id="nameInput" maxlength="24" placeholder="Ej: Valentina" />
+            </label>
+
+            <div class="row">
+              <button id="createBtn" class="primary">Crear sala</button>
+              <div class="divider">o</div>
+              <input id="codeInput" maxlength="12" placeholder="CÓDIGO" />
+              <button id="joinBtn">Unirme</button>
+            </div>
+
+            <div class="hint">
+              El anfitrión crea la sala y comparte el código. Todos deben estar en la misma red (Wi‑Fi/LAN).
+            </div>
+            <div class="error" id="errorBox" hidden></div>
+          </div>
+        </section>
+
+        <section class="panel" id="roomPanel" hidden>
+          <div class="roomHeader">
+            <div>
+              <h2>Sala</h2>
+              <div class="roomCode">
+                Código: <span id="roomCode"></span>
+                <button id="copyCodeBtn" class="ghost">Copiar</button>
+              </div>
+            </div>
+            <div class="roomActions">
+              <button id="startBtn" class="primary" hidden>Iniciar carrera</button>
+              <button id="resetBtn" hidden>Otra frase</button>
+            </div>
+          </div>
+
+          <div class="status">
+            <div class="pill" id="statePill">Lobby</div>
+            <div class="countdown" id="countdownBox" hidden>3</div>
+          </div>
+
+          <div class="phraseBox">
+            <div class="phraseLabel">Frase</div>
+            <div class="phrase" id="phraseText"></div>
+          </div>
+
+          <div class="typingBox">
+            <textarea
+              id="typingInput"
+              placeholder="Escribe aquí cuando empiece…"
+              rows="3"
+              disabled
+            ></textarea>
+            <div class="metrics">
+              <div class="metric"><div class="k">WPM</div><div class="v" id="wpm">0</div></div>
+              <div class="metric"><div class="k">Precisión</div><div class="v" id="accuracy">100%</div></div>
+              <div class="metric"><div class="k">Fallos</div><div class="v" id="errors">0</div></div>
+              <div class="metric"><div class="k">Tiempo</div><div class="v" id="time">0.0s</div></div>
+            </div>
+          </div>
+
+          <h3>Marcador</h3>
+          <div class="scoreboard" id="scoreboard"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        Consejo: evita autocorrector, y mantén una postura cómoda.
+      </footer>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+  </body>
+</html>
+
